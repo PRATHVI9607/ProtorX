@@ -1,0 +1,23 @@
+{
+  "name": "proctorx-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "latest",
+    "bcryptjs": "latest",
+    "cors": "latest",
+    "dotenv": "^17.2.3",
+    "express": "latest",
+    "jsonwebtoken": "latest",
+    "socket.io": "latest"
+  },
+  "devDependencies": {
+    "prisma": "latest"
+  }
+}

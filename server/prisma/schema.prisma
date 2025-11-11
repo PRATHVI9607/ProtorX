@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
+  name         String
+  passwordHash String
+  role         Role          @default(STUDENT)
+  year         Int?
+  department   String?
+  sessions     ExamSession[]
+}
+
+enum Role {
+  ADMIN
+  STUDENT
+}
+
+model Section {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  isGeneral Boolean    @default(false)
+  questions Question[]
+}
+
+model Question {
+  id           Int           @id @default(autoincrement())
+  sectionId    Int
+  section      Section       @relation(fields: [sectionId], references: [id])
+  type         QType
+  text         String
+  options      Json?
+  answer       String?
+  points       Int           @default(1)
+  ExamQuestion ExamQuestion[]
+}
+
+enum QType {
+  MCQ
+  DESCRIPTIVE
+}
+
+model Exam {
+  id           Int           @id @default(autoincrement())
+  name         String
+  durationMin  Int
+  sectionIds   Int[]
+  numQuestions Int
+
+  // NEW (simple scheduling + publish)
+  startAt      DateTime?
+  endAt        DateTime?
+  isPublished  Boolean       @default(false)
+
+  sessions     ExamSession[]
+}
+
+model ExamSession {
+  id           Int           @id @default(autoincrement())
+  userId       Int
+  user         User          @relation(fields: [userId], references: [id])
+  examId       Int
+  exam         Exam          @relation(fields: [examId], references: [id])
+  status       SStatus       @default(ACTIVE)
+  startTime    DateTime
+  endTime      DateTime?
+  scoreAuto    Int?
+  events       ProctorEvent[]
+  ExamQuestion ExamQuestion[]
+}
+
+enum SStatus {
+  ACTIVE
+  PAUSED
+  CANCELLED
+  COMPLETED
+}
+
+model ExamQuestion {
+  id         Int         @id @default(autoincrement())
+  sessionId  Int
+  session    ExamSession @relation(fields: [sessionId], references: [id])
+  questionId Int
+  question   Question    @relation(fields: [questionId], references: [id])
+  order      Int?
+  answer     String?
+}
+
+model ProctorEvent {
+  id         Int         @id @default(autoincrement())
+  sessionId  Int
+  session    ExamSession @relation(fields: [sessionId], references: [id])
+  type       String
+  detail     String?
+  createdAt  DateTime    @default(now())
+}

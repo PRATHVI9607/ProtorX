@@ -1,0 +1,244 @@
+/* ==========================================
+   NEON HOLOGRAPHIC GLASS — FULL RESPONSIVE
+   (RAW CSS — No Tailwind)
+========================================== */
+
+/* THEME TOKENS */
+:root {
+  --bg1: #050711;
+  --bg2: #0b0f2a;
+
+  --holo-a: #8338ec;
+  --holo-b: #3a86ff;
+  --holo-c: #00f5d4;
+
+  --glass: rgba(255,255,255,0.07);
+  --glass-strong: rgba(255,255,255,0.12);
+  --border: rgba(255,255,255,0.16);
+
+  --txt: #e8eeff;
+  --muted: #9fb0d3;
+
+  --accent: #45d4ff;
+  --accent-2: #7c4dff;
+}
+
+/* LIGHT THEME */
+.light {
+  --bg1: #e8f4ff;
+  --bg2: #d1e6ff;
+  --glass: rgba(255,255,255,0.65);
+  --glass-strong: rgba(255,255,255,0.85);
+  --border: rgba(0,0,0,0.12);
+  --txt: #071426;
+  --muted: #415a77;
+  --accent: #007bff;
+}
+
+/* RESET */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: var(--txt);
+  background: linear-gradient(180deg, var(--bg1), var(--bg2));
+  overflow: hidden;
+}
+* {
+  box-sizing: border-box;
+}
+
+/* BACKGROUND ORBS */
+.bg-orb {
+  position: fixed;
+  inset: -20vh -20vw auto auto;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(circle at 40% 40%, var(--holo-a), transparent 60%),
+              radial-gradient(circle at 70% 60%, var(--holo-b), transparent 60%),
+              radial-gradient(circle at 50% 80%, var(--holo-c), transparent 60%);
+  filter: blur(70px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: float 15s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes float {
+  from { transform: translate(-6%, -4%); }
+  to   { transform: translate(6%, 3%); }
+}
+
+/* GRID LAYOUT */
+.app {
+  position: relative;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100%;
+  z-index: 1;
+}
+
+/* SIDEBAR */
+.sidebar {
+  backdrop-filter: blur(20px) saturate(180%);
+  background: var(--glass);
+  border-right: 1px solid var(--border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 30% 30%, var(--holo-c), transparent 55%),
+              radial-gradient(circle at 70% 70%, var(--holo-b), transparent 55%);
+  box-shadow: 0 0 22px rgba(69,212,255,.4);
+}
+
+/* NAV ITEMS */
+.nav-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: .2s ease;
+}
+.nav-item:hover {
+  background: var(--glass-strong);
+  color: var(--txt);
+}
+.nav-item.active {
+  background: linear-gradient(135deg, var(--accent), var(--holo-b));
+  color: #00121c;
+}
+
+/* PANEL (glass cards) */
+.panel {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(16px) saturate(180%);
+  margin-bottom: 18px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.35);
+}
+
+/* BUTTON */
+.btn {
+  background: linear-gradient(135deg, var(--accent), var(--holo-b));
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  color: #002535;
+  transition: 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* INPUT + TEXTBOX */
+.input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.14);
+  color: var(--txt);
+}
+
+/* SPACING UTIL */
+.space { height: 12px; }
+.row { display: flex; align-items: center; gap: 12px; }
+
+/* THEME SWITCH */
+.switch { position: relative; width: 56px; height: 28px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #1e3c72, #2a5298);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px;
+  transition: 0.35s;
+}
+.sun { opacity: .4; transition: .35s; }
+.moon { opacity: .4; transition: .35s; }
+input:checked + .slider { background: linear-gradient(120deg, #74c0fc, #a5d8ff); }
+input:checked + .slider .sun { opacity: 1; }
+input:not(:checked) + .slider .moon { opacity: 1; }
+
+/* RIGHT CONTENT AREA */
+.content {
+  padding: 22px;
+  overflow-y: auto;
+}
+
+/* ///////////////////////////////
+   RESPONSIVE MOBILE BREAKPOINTS
+//////////////////////////////// */
+
+@media (max-width: 900px) {
+  /* Sidebar becomes COLLAPSIBLE */
+  .app {
+    grid-template-columns: 0px 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    width: 230px;
+    z-index: 999;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  /* Hamburger button */
+  .menu-btn {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    font-size: 26px;
+    background: var(--glass);
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .panel {
+    padding: 16px;
+  }
+
+  .input, select, textarea {
+    font-size: 14px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  h2, h3 {
+    font-size: 1.2rem;
+  }
+}
