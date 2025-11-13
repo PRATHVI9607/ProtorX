@@ -29,10 +29,9 @@ r.post('/register', async (req, res) => {
       data: { email, name, passwordHash: hash, role: 'STUDENT', year: year ?? null, department: department ?? null }
     });
     res.json({ success: true });
-  } catch (e) {
-    console.error(e);
-    res.status(500).json({ error: 'Register failed' });
-  }
+  } catch (err) {
+  console.log(err);
+}
 });
 
 export default r;

@@ -10,10 +10,10 @@
   },
   "dependencies": {
     "@prisma/client": "latest",
-    "bcryptjs": "latest",
+    "bcryptjs": "^3.0.3",
     "cors": "latest",
     "dotenv": "^17.2.3",
-    "express": "latest",
+    "express": "^5.1.0",
     "jsonwebtoken": "latest",
     "socket.io": "latest"
   },
